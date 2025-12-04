@@ -1,0 +1,28 @@
+def file open("examples/aoc2025/data/day4.txt")
+def adjacents [[-1, -1], [0, -1], [1, -1],
+               [-1, 0],          [1, 0],
+               [-1, 1],  [0, 1],  [1, 1]]
+defn build_map(l)
+    rows = split(l, "\n") |> \e
+    rows'' = rows |> (row y \ (row |> (v x \ [[x, y], v]))) ||> flatten()
+    to_map(rows'') >| \ v == "@"
+
+defn part_one()
+    map = build_map(file)
+    len(map >| \count_adjacents(k, map) < 4)
+
+defn part_two()
+    map = build_map(file)
+    remove_all(map, 0)
+    
+defn count_adjacents([x, y] map)
+    adj_values = adjacents >| [dx, dy] \ elem([x + dx, y + dy], map)
+    len(adj_values)
+
+defn remove_all(map removed)
+    map' = map >| \count_adjacents(k, map) >= 4
+    dlt = len(map) - len(map')
+    if dlt == 0
+        removed
+    else
+        remove_all(map', removed + dlt)

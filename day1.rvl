@@ -1,0 +1,24 @@
+def file open("examples/aoc2025/data/day1.txt")
+def rows split(file, "\n") |> e \ [hd(e), parse_int(tl(e))]
+
+defn part_one()
+    (_, fzs) = rotate(50, rows, 0, 0)
+    fzs
+
+defn part_two()
+    (zs, _) = rotate(50, rows, 0, 0)
+    zs
+
+defn rotate(c l zs fzs) | len(l) == 0 (zs, fzs)
+defn rotate(c [a | t] zs fzs)
+    [d, v] = (a)
+    (z, v') = (v / 100, v % 100)
+    if v' == 0
+        rotate(v', t, zs+z, fzs)
+    else
+        (c', vz) = (~d
+            "L" => ((c - v') % 100, % (c != 0) && ((c - v') <= 0) 1 : 0)
+            "R" => ((c + v') % 100, % (c + v') >= 100 1 : 0)
+        )
+        rotate(c', t, zs+z+vz, % (c' == 0) (fzs+1) : fzs)
+    

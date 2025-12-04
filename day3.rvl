@@ -1,0 +1,15 @@
+def file open("examples/aoc2025/data/day3.txt")
+def rows split(file, "\n") |> row\(row|> \parse_int(e))
+defn sum(l) l>>0\a+e
+
+defn part_one()
+    sum(rows |> row\find_highest_list(2, row, len(row)-1, 0, 0))
+
+defn part_two()
+    sum(rows |> row\find_highest_list(12, row, len(row)-11, 0, 0))
+    
+defn find_highest_list(c row maxi mini number) | c == 0 number
+defn find_highest_list(c row maxi mini number)
+    (f, i) = row >> (at(row, mini), mini) (a, z) e i\%(i <= mini) || (i >= maxi) (a, z) : 
+            %(e > a) (e, i) : (a, z)
+    find_highest_list(c-1, row, maxi+1, i+1, number * 10 + f)

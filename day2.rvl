@@ -1,0 +1,31 @@
+def file open("examples/aoc2025/data/day2.txt")
+def rows (split(file, ",") |> e \ split(e, "-"))
+        |> [a,b]\[parse_int(a),parse_int(a)+1 .. parse_int(b)]
+
+defn part_one()
+    flatten(rows) >> 0 \get_invalid(a, e)
+
+defn part_two()
+    flatten(rows) >> 0 (\get_invalid'(a, e, int(logt(e) + 1) - 1))
+
+defn get_invalid(a e)
+    dgt = int(logt(e) + 1)
+    if (dgt % 2) == 0
+        ls = dgt / 2
+        as = e / pow(10, ls)
+        ae = e % pow(10, ls)
+        if (as == ae) a + e else a
+    else
+        a
+
+defn get_invalid'(a e dgt)
+    dgt' = int(logt(e) + 1)
+    if dgt == 0 a
+    else 
+        if (dgt' % dgt) == 0
+            if (e == parse_int(rpt(str(e % pow(10,dgt)), dgt' / dgt))) 
+                a + e
+            else
+                get_invalid'(a, e, dgt-1)
+        else 
+            get_invalid'(a, e, dgt-1)
