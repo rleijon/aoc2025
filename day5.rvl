@@ -1,8 +1,45 @@
 def file open("examples/aoc2025/data/day5.txt")
-def rows split(file, "\n")
+
+defn build()
+    [ranges, ids] = split(file, "\n\n") |> \split(e, "\n")
+    ranges' = ranges |> row \ [a,b] = split(row, "-") (parse_int(a), parse_int(b))
+    ids' = ids |> row \ parse_int(row)
+    (ranges', ids')
 
 defn part_one()
-    "day 1"
+    (ranges, ids) = build()
+    ids >> 0 \% (len(ranges >| (s', e') \(e >= s') && (e <= e')) > 0) a+1 : a
 
 defn part_two()
-    "day 2"
+    (ranges, ids) = build()
+    try_merge(ranges) >> 0 (s, e) \ (e - s + 1) + a
+
+defn try_merge(ranges)
+    merged = merge(ranges, to_set(ranges))
+    if len(merged) == len(ranges)
+        merged
+    else
+        try_merge(merged)
+
+defn merge(l output) | len(l) == 0 to_list(output)
+defn merge([h | t] output)
+    (s, e) = h
+    so = filter(t, s, e)
+    eo = filter'(t, s, e)
+    if (len(so) > 0)
+        (s', e') = hd(so)
+        output' = output^(s', e')^(s, e)
+        merge(t, output'!{(s, max(e, e'))})
+    else 
+        if (len(eo) > 0)
+            (s', e') = hd(eo)
+            output' = output  ^ (s', e') ^ (s, e)
+            merge(t, output'!{(min(s, s'), e)})
+        else
+            merge(t, output)
+
+defn filter'(l start end)
+    l >| (s', e') \ ((e' >= start) && (e' <= end))
+
+defn filter(l start end)
+    l >| (s', e') \ ((s' >= start) && (s' <= end))

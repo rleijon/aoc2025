@@ -1,0 +1,39 @@
+def file open("examples/aoc2025/data/day6.txt")
+
+defn build()
+    rows = split(file, "\n") |> row\split(row, " ") >| \(e != "")
+    transpose(rows)
+
+defn part_one()
+    build() >> 0 col\a + compute(col)
+
+defn compute(z gn)
+    [op | l] = rev(z)
+    (~op
+        "+" => l >> 0 \a + parse_int(e)
+        "*" => l >> 1 \a * parse_int(e)
+    )
+
+defn part_two()
+    [a | t] = rev(split(file, "\n"))
+    ops = split(a, " ") >| \(e != "")
+    r = transpose(t) |> \(rev(join(e,"")))
+    cs = chunks(rev(r), [], [])
+    compute'(cs, ops, 0)
+
+defn compute'(cs ops s) | len(ops) == 0 s
+defn compute'(cs ops s)
+    [vls | t'] = cs
+    [op | t] = ops
+    z = (~op
+        "+" => vls >> 0 \a + e
+        "*" => vls >> 1 \a * e
+    )
+    compute'(t', t, s + z)
+
+defn chunks(l curr output) | len(l) == 0 ([curr] ++ output)
+defn chunks([h | t] curr output)
+    if trim(h) == ""
+        chunks(t, [], [curr] ++ output)
+    else
+        chunks(t, [parse_int(h)] ++ curr, output)

@@ -18,14 +18,13 @@ defn get_invalid(a e)
     else
         a
 
+defn get_invalid'(a e dgt) | dgt == 0 a
 defn get_invalid'(a e dgt)
     dgt' = int(logt(e) + 1)
-    if dgt == 0 a
-    else 
-        if (dgt' % dgt) == 0
-            if (e == parse_int(rpt(str(e % pow(10,dgt)), dgt' / dgt))) 
-                a + e
-            else
-                get_invalid'(a, e, dgt-1)
-        else 
+    if (dgt' % dgt) == 0
+        if (e == parse_int(rpt(str(e % pow(10,dgt)), dgt' / dgt))) 
+            a + e
+        else
             get_invalid'(a, e, dgt-1)
+    else 
+        get_invalid'(a, e, dgt-1)
